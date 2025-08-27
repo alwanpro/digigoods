@@ -55,7 +55,8 @@ class AuthServiceTest {
   }
 
   @Test
-  @DisplayName("Given valid credentials, when logging in, then return login response with JWT token")
+  @DisplayName("Given valid credentials, when logging in, "
+      + "then return login response with JWT token")
   void givenValidCredentials_whenLoggingIn_thenReturnLoginResponseWithJwtToken() {
     // Arrange
     when(userRepository.findByUsername("testuser")).thenReturn(Optional.of(testUser));
@@ -69,7 +70,8 @@ class AuthServiceTest {
     assertEquals(testToken, response.getToken());
     assertEquals(1L, response.getUserId());
     assertEquals("testuser", response.getUsername());
-    verify(authenticationManager).authenticate(any(UsernamePasswordAuthenticationToken.class));
+    verify(authenticationManager)
+        .authenticate(any(UsernamePasswordAuthenticationToken.class));
     verify(userRepository).findByUsername("testuser");
     verify(jwtService).generateToken(1L, "testuser");
   }
@@ -83,11 +85,13 @@ class AuthServiceTest {
 
     // Act & Assert
     assertThrows(BadCredentialsException.class, () -> authService.login(validLoginRequest));
-    verify(authenticationManager).authenticate(any(UsernamePasswordAuthenticationToken.class));
+    verify(authenticationManager)
+        .authenticate(any(UsernamePasswordAuthenticationToken.class));
   }
 
   @Test
-  @DisplayName("Given valid authentication but user not found, when logging in, then throw RuntimeException")
+  @DisplayName("Given valid authentication but user not found, when logging in, "
+      + "then throw RuntimeException")
   void givenValidAuthenticationButUserNotFound_whenLoggingIn_thenThrowRuntimeException() {
     // Arrange
     when(userRepository.findByUsername("testuser")).thenReturn(Optional.empty());
@@ -96,12 +100,14 @@ class AuthServiceTest {
     RuntimeException exception = assertThrows(RuntimeException.class, 
         () -> authService.login(validLoginRequest));
     assertEquals("User not found", exception.getMessage());
-    verify(authenticationManager).authenticate(any(UsernamePasswordAuthenticationToken.class));
+    verify(authenticationManager)
+        .authenticate(any(UsernamePasswordAuthenticationToken.class));
     verify(userRepository).findByUsername("testuser");
   }
 
   @Test
-  @DisplayName("Given null username in login request, when logging in, then authentication manager handles validation")
+  @DisplayName("Given null username in login request, when logging in, "
+      + "then authentication manager handles validation")
   void givenNullUsernameInLoginRequest_whenLoggingIn_thenAuthenticationManagerHandlesValidation() {
     // Arrange
     LoginRequest invalidRequest = new LoginRequest(null, "password");
@@ -110,11 +116,13 @@ class AuthServiceTest {
 
     // Act & Assert
     assertThrows(BadCredentialsException.class, () -> authService.login(invalidRequest));
-    verify(authenticationManager).authenticate(any(UsernamePasswordAuthenticationToken.class));
+    verify(authenticationManager)
+        .authenticate(any(UsernamePasswordAuthenticationToken.class));
   }
 
   @Test
-  @DisplayName("Given null password in login request, when logging in, then authentication manager handles validation")
+  @DisplayName("Given null password in login request, when logging in, "
+      + "then authentication manager handles validation")
   void givenNullPasswordInLoginRequest_whenLoggingIn_thenAuthenticationManagerHandlesValidation() {
     // Arrange
     LoginRequest invalidRequest = new LoginRequest("testuser", null);
@@ -123,11 +131,13 @@ class AuthServiceTest {
 
     // Act & Assert
     assertThrows(BadCredentialsException.class, () -> authService.login(invalidRequest));
-    verify(authenticationManager).authenticate(any(UsernamePasswordAuthenticationToken.class));
+    verify(authenticationManager)
+        .authenticate(any(UsernamePasswordAuthenticationToken.class));
   }
 
   @Test
-  @DisplayName("Given empty username in login request, when logging in, then authentication manager handles validation")
+  @DisplayName("Given empty username in login request, when logging in, "
+      + "then authentication manager handles validation")
   void givenEmptyUsernameInLoginRequest_whenLoggingIn_thenAuthenticationManagerHandlesValidation() {
     // Arrange
     LoginRequest invalidRequest = new LoginRequest("", "password");
@@ -136,11 +146,13 @@ class AuthServiceTest {
 
     // Act & Assert
     assertThrows(BadCredentialsException.class, () -> authService.login(invalidRequest));
-    verify(authenticationManager).authenticate(any(UsernamePasswordAuthenticationToken.class));
+    verify(authenticationManager)
+        .authenticate(any(UsernamePasswordAuthenticationToken.class));
   }
 
   @Test
-  @DisplayName("Given empty password in login request, when logging in, then authentication manager handles validation")
+  @DisplayName("Given empty password in login request, when logging in, "
+      + "then authentication manager handles validation")
   void givenEmptyPasswordInLoginRequest_whenLoggingIn_thenAuthenticationManagerHandlesValidation() {
     // Arrange
     LoginRequest invalidRequest = new LoginRequest("testuser", "");
@@ -149,11 +161,13 @@ class AuthServiceTest {
 
     // Act & Assert
     assertThrows(BadCredentialsException.class, () -> authService.login(invalidRequest));
-    verify(authenticationManager).authenticate(any(UsernamePasswordAuthenticationToken.class));
+    verify(authenticationManager)
+        .authenticate(any(UsernamePasswordAuthenticationToken.class));
   }
 
   @Test
-  @DisplayName("Given successful authentication, when logging in, then create correct authentication token")
+  @DisplayName("Given successful authentication, when logging in, "
+      + "then create correct authentication token")
   void givenSuccessfulAuthentication_whenLoggingIn_thenCreateCorrectAuthenticationToken() {
     // Arrange
     when(userRepository.findByUsername("testuser")).thenReturn(Optional.of(testUser));
@@ -168,11 +182,11 @@ class AuthServiceTest {
   }
 
   @Test
-  @DisplayName("Given user with different case username, when logging in, then handle case sensitivity correctly")
+  @DisplayName("Given user with different case username, when logging in, "
+      + "then handle case sensitivity correctly")
   void givenUserWithDifferentCaseUsername_whenLoggingIn_thenHandleCaseSensitivityCorrectly() {
     // Arrange
     LoginRequest upperCaseRequest = new LoginRequest("TESTUSER", "password");
-    // when(userRepository.findByUsername("TESTUSER")).thenReturn(Optional.empty());
     when(authenticationManager.authenticate(any(UsernamePasswordAuthenticationToken.class)))
         .thenThrow(new BadCredentialsException("User not found"));
 
@@ -181,17 +195,20 @@ class AuthServiceTest {
   }
 
   @Test
-  @DisplayName("Given authentication succeeds but JWT generation fails, when logging in, then propagate exception")
+  @DisplayName("Given authentication succeeds but JWT generation fails, when logging in, "
+      + "then propagate exception")
   void givenAuthenticationSucceedsButJwtGenerationFails_whenLoggingIn_thenPropagateException() {
     // Arrange
     when(userRepository.findByUsername("testuser")).thenReturn(Optional.of(testUser));
-    when(jwtService.generateToken(1L, "testuser")).thenThrow(new RuntimeException("JWT generation failed"));
+    when(jwtService.generateToken(1L, "testuser"))
+        .thenThrow(new RuntimeException("JWT generation failed"));
 
     // Act & Assert
     RuntimeException exception = assertThrows(RuntimeException.class, 
         () -> authService.login(validLoginRequest));
     assertEquals("JWT generation failed", exception.getMessage());
-    verify(authenticationManager).authenticate(any(UsernamePasswordAuthenticationToken.class));
+    verify(authenticationManager)
+        .authenticate(any(UsernamePasswordAuthenticationToken.class));
     verify(userRepository).findByUsername("testuser");
     verify(jwtService).generateToken(1L, "testuser");
   }

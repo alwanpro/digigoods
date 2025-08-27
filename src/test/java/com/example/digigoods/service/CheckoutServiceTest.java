@@ -140,7 +140,8 @@ class CheckoutServiceTest {
   }
 
   @Test
-  @DisplayName("Given unauthorized user, when processing checkout, then throw UnauthorizedAccessException")
+  @DisplayName("Given unauthorized user, when processing checkout, "
+      + "then throw UnauthorizedAccessException")
   void givenUnauthorizedUser_whenProcessingCheckout_thenThrowUnauthorizedAccessException() {
     // Arrange
     Long authenticatedUserId = 2L; // Different from request user ID
@@ -153,7 +154,8 @@ class CheckoutServiceTest {
   }
 
   @Test
-  @DisplayName("Given checkout with no discounts, when processing checkout, then calculate correct price")
+  @DisplayName("Given checkout with no discounts, when processing checkout, "
+      + "then calculate correct price")
   void givenCheckoutWithNoDiscounts_whenProcessingCheckout_thenCalculateCorrectPrice() {
     // Arrange
     CheckoutRequest requestWithoutDiscounts = new CheckoutRequest();
@@ -178,8 +180,9 @@ class CheckoutServiceTest {
   }
 
   @Test
-  @DisplayName("Given checkout with product-specific discount, when processing checkout, then apply discount correctly")
-  void givenCheckoutWithProductSpecificDiscount_whenProcessingCheckout_thenApplyDiscountCorrectly() {
+  @DisplayName("Given checkout with product-specific discount, when processing checkout, "
+      + "then apply discount correctly")
+  void givenProductSpecificDiscount_whenProcessingCheckout_thenApplyDiscountCorrectly() {
     // Arrange
     CheckoutRequest requestWithProductDiscount = new CheckoutRequest();
     requestWithProductDiscount.setUserId(1L);
@@ -205,7 +208,8 @@ class CheckoutServiceTest {
   }
 
   @Test
-  @DisplayName("Given checkout with multiple discounts, when processing checkout, then apply all discounts")
+  @DisplayName("Given checkout with multiple discounts, when processing checkout, "
+      + "then apply all discounts")
   void givenCheckoutWithMultipleDiscounts_whenProcessingCheckout_thenApplyAllDiscounts() {
     // Arrange
     CheckoutRequest requestWithMultipleDiscounts = new CheckoutRequest();
@@ -233,7 +237,8 @@ class CheckoutServiceTest {
   }
 
   @Test
-  @DisplayName("Given excessive discount, when processing checkout, then throw ExcessiveDiscountException")
+  @DisplayName("Given excessive discount, when processing checkout, "
+      + "then throw ExcessiveDiscountException")
   void givenExcessiveDiscount_whenProcessingCheckout_thenThrowExcessiveDiscountException() {
     // Arrange
     Discount excessiveDiscount = new Discount();
@@ -284,7 +289,8 @@ class CheckoutServiceTest {
   }
 
   @Test
-  @DisplayName("Given single product checkout, when processing checkout, then calculate correct subtotal")
+  @DisplayName("Given single product checkout, when processing checkout, "
+      + "then calculate correct subtotal")
   void givenSingleProductCheckout_whenProcessingCheckout_thenCalculateCorrectSubtotal() {
     // Arrange
     CheckoutRequest singleProductRequest = new CheckoutRequest();
@@ -309,7 +315,8 @@ class CheckoutServiceTest {
   }
 
   @Test
-  @DisplayName("Given duplicate products in cart, when processing checkout, then calculate correct total")
+  @DisplayName("Given duplicate products in cart, when processing checkout, "
+      + "then calculate correct total")
   void givenDuplicateProductsInCart_whenProcessingCheckout_thenCalculateCorrectTotal() {
     // Arrange
     CheckoutRequest duplicateProductRequest = new CheckoutRequest();
@@ -334,7 +341,8 @@ class CheckoutServiceTest {
   }
 
   @Test
-  @DisplayName("Given maximum allowed discount, when processing checkout, then process successfully")
+  @DisplayName("Given maximum allowed discount, when processing checkout, "
+      + "then process successfully")
   void givenMaximumAllowedDiscount_whenProcessingCheckout_thenProcessSuccessfully() {
     // Arrange
     Discount maxDiscount = new Discount();
@@ -370,8 +378,9 @@ class CheckoutServiceTest {
   }
 
   @Test
-  @DisplayName("Given product-specific discount for non-applicable product, when processing checkout, then apply no discount")
-  void givenProductSpecificDiscountForNonApplicableProduct_whenProcessingCheckout_thenApplyNoDiscount() {
+  @DisplayName("Given product-specific discount for non-applicable product, "
+      + "when processing checkout, then apply no discount")
+  void givenNonApplicableProductDiscount_whenProcessingCheckout_thenApplyNoDiscount() {
     // Arrange
     Discount nonApplicableDiscount = new Discount();
     nonApplicableDiscount.setId(5L);
@@ -408,8 +417,9 @@ class CheckoutServiceTest {
   }
 
   @Test
-  @DisplayName("Given multiple product-specific discounts for same product, when processing checkout, then apply cumulative discount")
-  void givenMultipleProductSpecificDiscountsForSameProduct_whenProcessingCheckout_thenApplyCumulativeDiscount() {
+  @DisplayName("Given multiple product-specific discounts for same product, "
+      + "when processing checkout, then apply cumulative discount")
+  void givenMultipleProductDiscounts_whenProcessingCheckout_thenApplyCumulativeDiscount() {
     // Arrange
     Discount secondProductDiscount = new Discount();
     secondProductDiscount.setId(6L);
@@ -478,7 +488,8 @@ class CheckoutServiceTest {
   }
 
   @Test
-  @DisplayName("Given general discount with zero percentage, when processing checkout, then apply no discount")
+  @DisplayName("Given general discount with zero percentage, when processing checkout, "
+      + "then apply no discount")
   void givenGeneralDiscountWithZeroPercentage_whenProcessingCheckout_thenApplyNoDiscount() {
     // Arrange
     Discount zeroDiscount = new Discount();
@@ -514,7 +525,8 @@ class CheckoutServiceTest {
   }
 
   @Test
-  @DisplayName("Given order creation, when processing checkout, then verify order properties are set correctly")
+  @DisplayName("Given order creation, when processing checkout, "
+      + "then verify order properties are set correctly")
   void givenOrderCreation_whenProcessingCheckout_thenVerifyOrderPropertiesAreSetCorrectly() {
     // Arrange
     List<Product> products = List.of(product1, product2);

@@ -1,10 +1,7 @@
 package com.example.digigoods.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-// import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-// import static org.mockito.ArgumentMatchers.any;
-// import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -15,7 +12,6 @@ import com.example.digigoods.repository.DiscountRepository;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
-// import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -94,17 +90,18 @@ class DiscountServiceTest {
   }
 
   @Test
-  @DisplayName("Given multiple valid discount codes, when finding discounts by codes, then return all discounts")
+  @DisplayName("Given multiple valid discount codes, when finding discounts by codes, "
+      + "then return all discounts")
   void givenMultipleValidDiscountCodes_whenFindingDiscountsByCodes_thenReturnAllDiscounts() {
     // Arrange
-    List<String> discountCodes = List.of("VALID20", "VALID30");
+    final List<String> discountCodes = List.of("VALID20", "VALID30");
     Discount secondDiscount = new Discount();
     secondDiscount.setCode("VALID30");
     secondDiscount.setPercentage(new BigDecimal("30.00"));
     secondDiscount.setValidFrom(LocalDate.now().minusDays(1));
     secondDiscount.setValidUntil(LocalDate.now().plusDays(30));
     secondDiscount.setRemainingUses(3);
-    
+
     List<Discount> expectedDiscounts = List.of(validDiscount, secondDiscount);
     when(discountRepository.findAllByCodeIn(discountCodes)).thenReturn(expectedDiscounts);
 
@@ -117,8 +114,9 @@ class DiscountServiceTest {
   }
 
   @Test
-  @DisplayName("Given non-existent discount code, when finding discounts by codes, then throw InvalidDiscountException")
-  void givenNonExistentDiscountCode_whenFindingDiscountsByCodes_thenThrowInvalidDiscountException() {
+  @DisplayName("Given non-existent discount code, when finding discounts by codes, "
+      + "then throw InvalidDiscountException")
+  void givenNonExistentDiscountCode_whenFindingDiscountsByCodes_thenThrowException() {
     // Arrange
     List<String> discountCodes = List.of("NONEXISTENT");
     when(discountRepository.findAllByCodeIn(discountCodes)).thenReturn(List.of());
@@ -127,12 +125,14 @@ class DiscountServiceTest {
     InvalidDiscountException exception = assertThrows(InvalidDiscountException.class,
         () -> discountService.validateAndGetDiscounts(discountCodes));
     
-    assertEquals("Invalid discount code 'NONEXISTENT': discount code not found", exception.getMessage());
+    assertEquals("Invalid discount code 'NONEXISTENT': discount code not found",
+        exception.getMessage());
   }
 
   @Test
-  @DisplayName("Given partially missing discount codes, when finding discounts by codes, then throw InvalidDiscountException")
-  void givenPartiallyMissingDiscountCodes_whenFindingDiscountsByCodes_thenThrowInvalidDiscountException() {
+  @DisplayName("Given partially missing discount codes, when finding discounts by codes, "
+      + "then throw InvalidDiscountException")
+  void givenPartiallyMissingDiscountCodes_whenFindingDiscountsByCodes_thenThrowException() {
     // Arrange
     List<String> discountCodes = List.of("VALID20", "MISSING");
     when(discountRepository.findAllByCodeIn(discountCodes)).thenReturn(List.of(validDiscount));
@@ -141,11 +141,13 @@ class DiscountServiceTest {
     InvalidDiscountException exception = assertThrows(InvalidDiscountException.class,
         () -> discountService.validateAndGetDiscounts(discountCodes));
     
-    assertEquals("Invalid discount code 'MISSING': discount code not found", exception.getMessage());
+    assertEquals("Invalid discount code 'MISSING': discount code not found",
+        exception.getMessage());
   }
 
   @Test
-  @DisplayName("Given expired discount code, when finding discounts by codes, then throw InvalidDiscountException")
+  @DisplayName("Given expired discount code, when finding discounts by codes, "
+      + "then throw InvalidDiscountException")
   void givenExpiredDiscountCode_whenFindingDiscountsByCodes_thenThrowInvalidDiscountException() {
     // Arrange
     List<String> discountCodes = List.of("EXPIRED20");
@@ -159,7 +161,8 @@ class DiscountServiceTest {
   }
 
   @Test
-  @DisplayName("Given future discount code, when finding discounts by codes, then throw InvalidDiscountException")
+  @DisplayName("Given future discount code, when finding discounts by codes, "
+      + "then throw InvalidDiscountException")
   void givenFutureDiscountCode_whenFindingDiscountsByCodes_thenThrowInvalidDiscountException() {
     // Arrange
     List<String> discountCodes = List.of("FUTURE20");
@@ -169,12 +172,14 @@ class DiscountServiceTest {
     InvalidDiscountException exception = assertThrows(InvalidDiscountException.class,
         () -> discountService.validateAndGetDiscounts(discountCodes));
     
-    assertEquals("Invalid discount code 'FUTURE20': discount is not yet valid", exception.getMessage());
+    assertEquals("Invalid discount code 'FUTURE20': discount is not yet valid",
+        exception.getMessage());
   }
 
   @Test
-  @DisplayName("Given discount with no remaining uses, when finding discounts by codes, then throw InvalidDiscountException")
-  void givenDiscountWithNoRemainingUses_whenFindingDiscountsByCodes_thenThrowInvalidDiscountException() {
+  @DisplayName("Given discount with no remaining uses, when finding discounts by codes, "
+      + "then throw InvalidDiscountException")
+  void givenDiscountWithNoRemainingUses_whenFindingDiscountsByCodes_thenThrowException() {
     // Arrange
     List<String> discountCodes = List.of("NOUSES20");
     when(discountRepository.findAllByCodeIn(discountCodes)).thenReturn(List.of(noUsesDiscount));
@@ -183,21 +188,21 @@ class DiscountServiceTest {
     InvalidDiscountException exception = assertThrows(InvalidDiscountException.class,
         () -> discountService.validateAndGetDiscounts(discountCodes));
     
-    assertEquals("Invalid discount code 'NOUSES20': discount has no remaining uses", exception.getMessage());
+    assertEquals("Invalid discount code 'NOUSES20': discount has no remaining uses",
+        exception.getMessage());
   }
 
   @Test
-  @DisplayName("Given empty discount codes list, when finding discounts by codes, then return empty list")
+  @DisplayName("Given empty discount codes list, when finding discounts by codes, "
+      + "then return empty list")
   void givenEmptyDiscountCodesList_whenFindingDiscountsByCodes_thenReturnEmptyList() {
     // Arrange
     List<String> discountCodes = List.of();
-    // when(discountRepository.findAllByCodeIn(discountCodes)).thenReturn(List.of());
 
     // Act
     List<Discount> actualDiscounts = discountService.validateAndGetDiscounts(discountCodes);
 
     // Assert
     assertEquals(0, actualDiscounts.size());
-    // verify(discountRepository).findAllByCodeIn(discountCodes);
   }
 }
