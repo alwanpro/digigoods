@@ -21,6 +21,7 @@ type: "always_apply"
 - Since we are using JUnit 5 as the test framework, please note the following when generating tests:
   - Name the test methods more verbosely. Write the test method name using Given-When-Then format.
   - Add `@DisplayName` annotation to all test methods and use descriptive names as the values of the annotation.
+- Make sure every line length less than 100, but keep functionality and context same.
   
 ## Code Coverage
 
